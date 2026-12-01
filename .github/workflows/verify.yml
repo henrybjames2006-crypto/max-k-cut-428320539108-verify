@@ -1,0 +1,20 @@
+name: Verify Counterexample (Problem 428320539108)
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compile and run C++17 verifier
+        run: |
+          g++ -O3 -std=c++17 -Wall -Wextra -Werror verify_428320539108.cpp -o verify
+          ./verify
+
+      - name: Run Python 3 verifier
+        run: python3 verify_428320539108.py

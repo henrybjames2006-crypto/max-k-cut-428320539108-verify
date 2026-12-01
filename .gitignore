@@ -1,0 +1,8 @@
+prompt.txt
+*.exe
+*.out
+verify
+__pycache__/
+*.pyc
+.env
+*.token
